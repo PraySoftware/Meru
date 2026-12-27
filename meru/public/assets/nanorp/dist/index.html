@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NanoRP · 图片查看器</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <strong
+        ><svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path
+            d="M3 23V5L15 17V5M25 5V23L13 11V23"
+            stroke="currentColor"
+            stroke-width="3.4"
+            stroke-linejoin="round"
+          /></svg
+        >NanoRP</strong
+      >
+      <label class="primary" for="file"
+        ><svg viewBox="0 0 24 24">
+          <path d="M3 19V5h7l2 3h8v3M3 19l3-8h16l-3 8Z" /></svg
+        >打开文件</label
+      >
+      <input
+        id="file"
+        type="file"
+        accept=".asd,.png,.jpg,.jpeg,.gif,.apng,.webp,.bmp,.ico,.avif,.heif,.heic,.jxl,.tiff,.tif,.btf,.tga,.qoi,.hdr,.exr,.pbm,.pgm,.ppm,.pam,.pnm,.svg,.svgz,.ora,.kra,.krz,.xcf,.psd,.psb,.clip,.afphoto,.afdesign,.afpub,.af"
+      />
+      <span id="name">本地查看器</span>
+      <select aria-label="页面" id="pages" hidden></select>
+      <select aria-label="渲染后端" id="backend">
+        <option value="cpu">CPU</option>
+        <option value="webgpu">WebGPU</option>
+      </select>
+    </header>
+    <main>
+      <section id="stage">
+        <canvas hidden></canvas>
+        <label id="empty" for="file">
+          <svg viewBox="0 0 120 100" fill="none">
+            <path
+              d="M8 60L60 34L112 60L60 87Z"
+              fill="#222a30"
+              stroke="#586369"
+            />
+            <path
+              d="M8 47L60 21L112 47L60 74Z"
+              fill="#313e43"
+              stroke="#718689"
+            />
+            <path
+              d="M8 34L60 8L112 34L60 61Z"
+              fill="#96ead4"
+              stroke="#bbfff0"
+            />
+            <path
+              d="M43 39L53 28L68 37L78 27"
+              stroke="#16463e"
+              stroke-width="3"
+            />
+          </svg>
+          <b>拖入图片或 ASD 文档</b>
+          <span>或点此选择本地文件</span>
+        </label>
+        <nav hidden aria-label="视图">
+          <button id="fit">适合窗口</button><button id="actual">1 : 1</button>
+          <button id="minus" aria-label="缩小">−</button><span id="zoom"></span
+          ><button id="plus" aria-label="放大">+</button>
+          <button id="play" hidden>暂停</button
+          ><button id="pixel" aria-pressed="false">取色</button>
+        </nav>
+        <output role="status"></output>
+      </section>
+      <aside>
+        <h2 id="layerTitle">图层 <small id="count"></small> <button id="resetLayers">重置</button></h2>
+        <div id="tree">尚未打开页面</div>
+        <div id="readout">
+          <h2>像素</h2>
+          <div id="sampled">开启取色后点击画面</div>
+        </div>
+        <div id="info">
+          <h2>渲染统计</h2>
+          <div id="stats">等待首帧</div>
+        </div>
+      </aside>
+    </main>
+    <footer>
+      <span id="dimensions">文件仅在本机处理</span
+      ><span>拖动平移 · 滚轮缩放</span>
+    </footer>
+    <script type="module" src="./viewer.js"></script>
+  </body>
+</html>
