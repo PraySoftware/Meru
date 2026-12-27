@@ -1,0 +1,19 @@
+{{template "base/head" ctx.RootData}}
+<div role="main" aria-label="{{ctx.RootData.Title}}" class="page-content {{.pageClass}}">
+	<nav class="meru-side" id="meru-nav" aria-label="{{ctx.Locale.Tr "user.settings"}}">
+		<div class="meru-nav-content">
+			{{template "user/settings/navbar" ctx.RootData}}
+		</div>
+		{{template "custom/sidebar_end" (dict)}}
+	</nav>
+	<div class="meru-path">{{svg "octicon-gear" 16}} {{ctx.Locale.Tr "user.settings"}} {{svg "octicon-chevron-right" 12}} <strong>{{ctx.RootData.Title}}</strong></div>
+	<div class="ui container flex-container">
+		<div class="flex-container-main">
+			{{template "base/alert" ctx.RootData}}
+			{{/* block: user-setting-content */}}
+
+{{if false}}{{/* to make html structure "likely" complete to prevent IDE warnings */}}
+		</div>
+	</div>
+</div>
+{{end}}

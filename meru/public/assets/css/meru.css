@@ -1,0 +1,1129 @@
+/* Meru 使用 Gitea 的配色模式和控件，导航与内容分层。 */
+:root {
+  --meru-shade: #12102455;
+  --meru-action: #1868c5;
+  --meru-action-hover: #1156a6;
+  --meru-bar: 54px;
+  --meru-rail: 232px;
+  --meru-shell: light-dark(#f2f2f7, #1c1b23);
+  --meru-panel: light-dark(#ffffff, #26262e);
+  --meru-muted: light-dark(#62636f, #b4b3c1);
+  --meru-brand: light-dark(#5943b5, #bfb1ff);
+  --meru-selected: light-dark(#e2def9, #423860);
+  --meru-rule: light-dark(#dedee6, #464650);
+  --meru-subtle: light-dark(#f8f8fa, #303039);
+  --meru-highlight: light-dark(#e8e8f0, #383844);
+  --page-margin-x: 26px;
+  --border-radius: 6px;
+  --color-text: light-dark(#292932, #eeeef3);
+  --color-text-light: light-dark(#454553, #d0d0da);
+  --color-text-light-2: var(--meru-muted);
+  --color-primary: light-dark(#155cba, #83baff);
+  --color-primary-hover: light-dark(#0b4998, #a5cdff);
+  --color-box-body: var(--meru-panel);
+  --color-box-header: var(--meru-subtle);
+  --color-secondary: var(--meru-rule);
+  --color-secondary-nav-bg: var(--meru-panel);
+  --color-nav-bg: var(--meru-shell);
+  --color-nav-text: var(--color-text);
+  --color-nav-hover-bg: var(--meru-highlight);
+
+  --meru-positive: light-dark(#14774e, #8fdcb5);
+  --meru-border-strong: light-dark(#bdbecb, #636372);
+  --meru-accent-bg: light-dark(#f6f4ff, #322c46);
+  --meru-radius: 9px;
+  --meru-depth: 0 2px 6px light-dark(#23223a0a, #00000015);
+  --meru-bar-gap: calc(var(--meru-bar) + 12px);
+  --color-menu: var(--meru-panel);
+  --color-input-background: var(--meru-panel);
+  --color-input-border: var(--meru-border-strong);
+  --color-card: var(--meru-panel);
+  --color-markup-code-block: var(--meru-subtle);
+  --color-table-header: var(--meru-subtle);
+  --color-table-odd: var(--meru-panel);
+  --color-table-even: var(--meru-panel);
+  --color-active: var(--meru-highlight);
+  overscroll-behavior-y: none;
+  scroll-padding-top: calc(var(--meru-bar) + 8px);
+}
+body:has(.meru-side) {
+  background: var(--meru-shell);
+  --page-space-bottom: 0px;
+}
+body:has(.meru-side) .page-content {
+  margin: 0 10px 0 var(--meru-rail);
+  min-height: calc(100vh - var(--meru-bar) - 48px);
+  padding-bottom: 28px;
+  border: 1px solid var(--meru-rule);
+  border-radius: 12px;
+  background: var(--meru-panel);
+  --color-body: var(--meru-panel);
+}
+body:has(.meru-side) .page-footer {
+  margin-left: var(--meru-rail);
+  background: transparent;
+  border: none;
+  color: var(--meru-muted);
+}
+body.meru-collapsed { --meru-rail: 10px; }
+body.meru-collapsed #meru-nav, .meru-shade, .meru-toggle { display: none; }
+.ui.button { border-radius: 6px; }
+.ui.primary.button {
+  background: var(--meru-action);
+  border-color: var(--meru-action-hover);
+  color: var(--color-white);
+  font-weight: var(--font-weight-semibold);
+}
+.ui.primary.button:hover { background: var(--meru-action-hover); color: var(--color-white); }
+
+/* 全局栏 */
+.full.height:has(> #navbar) { padding-top: var(--meru-bar); }
+#navbar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 101;
+  min-height: var(--meru-bar);
+  background: var(--meru-shell);
+  border: none;
+  padding: 0 16px 0 12px;
+  gap: 12px;
+}
+#navbar #navbar-logo {
+  gap: 7px;
+  padding: 0 14px 0 4px;
+  font-size: 20px;
+  letter-spacing: -0.7px;
+}
+#navbar .navbar-left > .item, #navbar .navbar-right > .item {
+  border-radius: 6px;
+  font-weight: var(--font-weight-medium);
+}
+#navbar .navbar-left > .item.active { background: var(--meru-highlight); }
+#navbar .navbar-right .meru-login {
+  min-height: 32px;
+  color: var(--color-white);
+  background-color: var(--meru-action);
+  gap: 6px;
+}
+#navbar a.item.meru-login:hover { background: var(--meru-action-hover); }
+body:has(.meru-side) .meru-toggle {
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  color: var(--meru-muted);
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 6px;
+}
+body:has(.meru-side) .meru-toggle:hover { background: var(--meru-highlight); }
+.meru-search {
+  display: flex;
+  align-items: center;
+  width: min(35vw, 468px);
+  height: 33px;
+  padding: 0 8px 0 11px;
+  gap: 8px;
+  border-radius: 7px;
+  border: 1px solid light-dark(#c4c4d1, #555564);
+  color: var(--meru-muted);
+  background: color-mix(in srgb, var(--meru-panel) 55%, transparent);
+}
+.meru-search:focus-within {
+  outline: 2px solid var(--color-primary);
+  background: var(--meru-panel);
+}
+.meru-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  color: var(--color-text);
+  background: transparent;
+  border: none;
+  outline: none;
+}
+.meru-search input::placeholder { color: var(--meru-muted); }
+.meru-search kbd {
+  border: 1px solid var(--meru-rule);
+  background: var(--meru-panel);
+  font: 12px/17px var(--fonts-regular);
+  padding: 0 5px;
+  border-radius: 4px;
+  box-shadow: none;
+}
+@media (min-width: 1240px) {
+  .meru-search { position: absolute; left: 50%; transform: translateX(-50%); width: 30vw; max-width: 480px; }
+}
+
+/* 上下文导航 */
+body nav#meru-nav {
+  position: fixed;
+  inset: var(--meru-bar) auto 0 0;
+  z-index: 99;
+  display: flex;
+  flex-direction: column;
+  width: var(--meru-rail);
+  margin: 0;
+  padding: 8px 12px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  background: var(--meru-shell);
+}
+.meru-side a.item, .meru-side button.item, .meru-current {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: 100%;
+  min-height: 34px;
+  gap: 10px;
+  padding: 6px 12px;
+  font-size: 14px;
+  color: var(--color-text);
+  line-height: 1.4;
+  text-align: left;
+  text-decoration: none;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+}
+.meru-side a.item, a.meru-current { cursor: pointer; }
+.meru-side .item > .svg { flex-shrink: 0; color: var(--meru-muted); }
+.meru-side :is(.item, .meru-current) > span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.meru-side .item:hover, a.meru-current:hover {
+  background: var(--meru-highlight);
+  color: var(--color-text);
+  text-decoration: none;
+}
+.meru-side .item.active {
+  background: var(--meru-selected);
+  font-weight: var(--font-weight-semibold);
+  color: light-dark(#362578, #ece8ff);
+}
+.meru-side .item.active .svg { color: var(--meru-brand); }
+.meru-current { font-weight: var(--font-weight-semibold); font-size: 16px; margin-bottom: 6px; }
+.meru-current > .svg { color: var(--meru-brand); }
+.meru-caption {
+  padding: 4px 12px 6px;
+  color: var(--meru-muted);
+  font-size: 12px;
+  font-weight: var(--font-weight-semibold);
+}
+.meru-links:not(:has(.item)) { display: none; }
+.meru-links + .meru-links, .meru-divider, .meru-bottom {
+  display: block;
+  margin-top: 10px;
+  border-top: 1px solid var(--meru-rule);
+  padding-top: 8px;
+}
+.meru-nav-content {
+  flex: 1 1 auto;
+  min-height: 104px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding-bottom: 10px;
+}
+.meru-bottom { margin-top: 0; flex-shrink: 0; }
+.meru-settings { padding-bottom: 6px; }
+.meru-settings .item[aria-current="location"] {
+  background: var(--meru-selected);
+  color: var(--meru-brand);
+  font-weight: var(--font-weight-semibold);
+}
+.meru-settings .item[aria-current="location"] .svg { color: inherit; }
+.meru-utilities {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.meru-settings + .meru-utilities {
+  border-top: 1px solid var(--meru-rule);
+  padding-top: 6px;
+}
+.meru-side .meru-utilities .item {
+  width: auto;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--meru-muted);
+}
+.meru-side .meru-nav-content :focus-visible { outline-offset: -2px; }
+@media (max-width: 980px) {
+  .meru-side .meru-bottom .item { min-height: 40px; }
+}
+@media (max-height: 820px) {
+  .meru-nav-content .meru-links + .meru-links { margin-top: 4px; padding-top: 4px; }
+  .meru-nav-content .meru-caption { padding-block: 1px 3px; }
+  .meru-nav-content .meru-current { margin-bottom: 2px; }
+}
+@media (min-width: 981px) and (max-height: 780px) {
+  .meru-links a.item { min-height: 29px; padding-block: 4px; }
+  .meru-nav-content > .meru-caption:first-child { display: none; }
+}
+@media (max-height: 440px) {
+  .meru-nav-content { flex: none; overflow: visible; }
+  .meru-bottom { margin-top: auto; }
+}
+.meru-links { padding-bottom: 2px; }
+.meru-side .item .ui.label, .meru-count span {
+  margin-left: auto;
+  display: inline-block;
+  border-radius: 12px;
+  padding: 1px 7px;
+  font-size: 12px;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-light);
+  background: color-mix(in srgb, currentcolor 9%, transparent);
+  line-height: 18px;
+}
+.meru-avatar {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  font: var(--font-weight-semibold) 13px/1 var(--fonts-regular);
+  text-transform: uppercase;
+  border-radius: 8px;
+  --avatar-text: #533aaa;
+  color: var(--avatar-text);
+  --avatar-bg: #e7e0ff;
+  background: var(--avatar-bg);
+  box-shadow: inset 0 0 0 1px #1313320a;
+}
+.meru-avatar[data-tone="1"] { --avatar-text: #176580; --avatar-bg: #d2eef8; }
+.meru-avatar[data-tone="2"] { --avatar-text: #a14c1a; --avatar-bg: #ffe4c7; }
+.meru-avatar[data-tone="3"] { --avatar-text: #1d6a54; --avatar-bg: #cff3e8; }
+.meru-avatar[data-tone="4"] { --avatar-text: #963b62; --avatar-bg: #ffdeeb; }
+.meru-avatar[data-tone="5"] { --avatar-text: #344fa7; --avatar-bg: #dce5ff; }
+.meru-avatar[data-tone="6"] { --avatar-text: #845e15; --avatar-bg: #fff0b8; }
+.meru-side .meru-avatar, .meru-side .avatar {
+  width: 24px;
+  height: 24px;
+  font-size: 13px;
+  border-radius: 5px;
+}
+.meru-links .item .meru-avatar { width: 20px; height: 20px; font-size: 12px; }
+
+/* 探索与工作台 */
+.meru-path {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 var(--page-margin-x);
+  min-height: 48px;
+  font-size: 13px;
+  color: var(--meru-muted);
+  border-bottom: 1px solid var(--meru-rule);
+}
+.meru-path strong { color: var(--color-text); font-weight: var(--font-weight-medium); }
+.meru-heading { display: flex; justify-content: space-between; align-items: center; margin: 22px 0 12px; }
+.meru-heading h1, .meru-title {
+  font-size: 24px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.35;
+  margin: 0;
+}
+.meru-title { margin: 20px 0; }
+.meru-title span { color: var(--meru-muted); font-size: 16px; font-weight: var(--font-weight-normal); }
+.meru-count {
+  position: relative;
+  padding: 12px 6px;
+  font-weight: var(--font-weight-semibold);
+  border-bottom: 1px solid var(--meru-rule);
+  margin-bottom: 16px;
+}
+.meru-count span { margin-left: 5px; }
+.meru-count::after {
+  content: "";
+  position: absolute;
+  inset: auto auto -1px 0;
+  background: var(--meru-brand);
+  width: 80px;
+  height: 3px;
+  border-radius: 2px;
+}
+.explore.repositories .flex-divided-list > .item { padding: 16px 0; gap: 14px; }
+.explore.repositories .item-leading .meru-avatar {
+  width: 44px;
+  height: 44px;
+  font-size: 21px;
+  border-radius: 10px;
+}
+.explore.repositories .item-title { font-size: 16px; gap: 5px; }
+.explore.repositories .item-title .name:first-child { font-weight: var(--font-weight-normal); }
+.explore.repositories .item-main > .item-body { color: var(--color-text-light); }
+.explore.repositories .item-main > .item-body:last-child, .explore.repositories .item-trailing {
+  font-size: 13px;
+  color: var(--meru-muted);
+}
+.explore.repositories .label-list a.ui.label, .repo-home-sidebar-top a.ui.label.repo-topic {
+  background: light-dark(#e6f1ff, #293e5a);
+  color: var(--color-primary);
+  border-radius: 20px;
+  font-weight: var(--font-weight-medium);
+}
+.dashboard .secondary-nav { padding: 6px var(--page-margin-x); border-radius: 12px 12px 0 0; }
+
+#activity-feed > .item { padding-block: 16px; }
+#activity-feed .item-trailing > .svg { width: 22px; height: 22px; color: var(--meru-muted); }
+.dashboard.feeds .activity-heatmap-container {
+  padding: 14px;
+  border: 1px solid var(--meru-rule);
+  border-radius: 8px;
+}
+.dashboard.feeds .activity-heatmap-container + .divider { display: none; }
+.dashboard.feeds .flex-container { gap: 24px; margin-top: 20px; }
+
+/* 仓库页 */
+.meru-context .repo-header > .flex-text-block:first-child > :is(.meru-avatar, .avatar) {
+  width: 34px;
+  height: 34px;
+  font-size: 17px;
+}
+.meru-context { border-radius: 12px 12px 0 0; border-bottom: 1px solid var(--meru-rule); }
+.repository .meru-context .repo-header { padding: 14px 0; gap: 12px; }
+.meru-visibility {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--meru-muted);
+  font-weight: var(--font-weight-normal);
+}
+.meru-context .meru-sep { color: var(--meru-muted); font-weight: var(--font-weight-normal); }
+.meru-context .meru-sep + a { font-weight: var(--font-weight-semibold); }
+.meru-context .repo-header > .flex-text-block:first-child { gap: 10px; }
+#repo-files-table { border-radius: 8px; }
+#repo-files-table .repo-file-cell { padding: 10px 13px; }
+#repo-files-table .repo-file-line { padding: 14px 13px; }
+#repo-files-table .repo-file-cell .octicon-file-directory-fill { color: light-dark(#657ca5, #aabedc); }
+.repo-home-sidebar-header { font-size: 14px; font-weight: var(--font-weight-semibold); }
+@media (min-width: 768px) {
+  .repo-grid-filelist-sidebar { grid-template-columns: minmax(0, 1fr) 25%; gap: 24px; }
+}
+
+/* 合并请求 */
+.repository.view.issue .issue-title-header h1 { font-size: 25px; font-weight: var(--font-weight-semibold); }
+.issue-title-header .issue-title .index { font-weight: var(--font-weight-normal); color: var(--meru-muted); }
+.issue-title-meta .issue-state-label { --border-radius-medium: 20px; }
+.issue-title-meta .ui.green.label.issue-state-label {
+  background: light-dark(#d8f5e6, #154638);
+  border-color: transparent;
+  color: light-dark(#136342, #96ebc8);
+}
+.issue-title-header .issue-title-meta { margin: 8px 0 0; }
+.repository .pull.tabular.menu .item { color: var(--color-text-light); }
+.repository .pull.tabular.menu .item.active {
+  color: var(--color-text);
+  border-color: transparent;
+  border-bottom: 3px solid var(--meru-brand);
+  border-radius: 0;
+  background: transparent;
+}
+.repository .comment-header { background: var(--meru-subtle); }
+.repository .comment-body { line-height: 1.65; }
+
+#issue-list > .item { padding: 16px 4px; }
+#issue-list .item-main { gap: 6px; }
+#issue-list .list-item-large-title { font-size: 16px; font-weight: var(--font-weight-semibold); }
+#issue-list .item-body { font-size: 13px; color: var(--meru-muted); }
+.issue-list .issue-list-toolbar { border-bottom: 1px solid var(--meru-rule); }
+.issue-list-toolbar .small-menu-items.ui.menu {
+  border: none;
+  box-shadow: none;
+  background: transparent;
+}
+.issue-list-toolbar .small-menu-items.ui.menu .item {
+  border: none;
+  padding: 13px 12px;
+  background: transparent;
+  font-size: 14px;
+}
+.issue-list-toolbar .small-menu-items.ui.menu .item.active {
+  box-shadow: inset 0 -3px var(--meru-brand);
+  font-weight: var(--font-weight-semibold);
+  border-radius: 0;
+}
+
+/* Actions */
+.meru-workflows .flex-container { flex-direction: column; gap: 0; }
+.meru-workflows .flex-container .flex-container-nav {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid var(--meru-rule);
+  margin-bottom: 18px;
+}
+.meru-workflows .flex-container-nav .ui.vertical.menu {
+  display: flex;
+  flex-flow: row wrap;
+  gap: 6px;
+  width: auto;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.meru-workflows .flex-container-nav .ui.menu > a.item {
+  display: flex;
+  align-items: center;
+  width: auto;
+  padding: 12px;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  color: var(--color-text);
+}
+.meru-workflows .flex-container-nav .ui.menu > a.active.item {
+  box-shadow: inset 0 -3px var(--meru-brand);
+  background: transparent;
+  font-weight: var(--font-weight-semibold);
+}
+.meru-workflows .flex-container-nav .ui.secondary.menu > div { display: none; }
+.actions .run-list > .item { padding: 18px 16px; gap: 16px; }
+.actions .run-list .item-title { font-size: 15px; font-weight: var(--font-weight-semibold); }
+.actions .run-list .item-body { color: var(--meru-muted); margin-top: 4px; font-size: 13px; }
+.meru-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  padding: 4px 9px;
+  border-radius: 20px;
+  font-weight: var(--font-weight-medium);
+  font-size: 13px;
+  background: var(--meru-highlight);
+}
+.run-list [data-status="success"] .meru-status { background: light-dark(#d8f5e6, #154638); color: light-dark(#136342, #96ebc8); }
+.run-list [data-status="failure"] .meru-status { background: light-dark(#fee4e2, #512c36); color: light-dark(#a0202a, #ffbdb5); }
+.run-list [data-status="running"] .meru-status { background: light-dark(#e0ecff, #203d67); color: var(--color-primary); }
+
+#repo-action-view .action-info-summary-title-text { font-size: 23px; font-weight: var(--font-weight-semibold); }
+#repo-action-view .action-view-body { gap: 20px; padding-top: 18px; }
+#repo-action-view .action-view-sidebar-list .item.selected {
+  background: var(--meru-selected);
+  color: var(--meru-brand);
+  font-weight: var(--font-weight-semibold);
+}
+@media (min-width: 768px) {
+  #repo-action-view .action-view-left { width: 22%; top: calc(var(--meru-bar) + 12px); max-height: calc(100vh - var(--meru-bar) - 24px); }
+}
+.meru-workflows .ui.attached.segment .empty-placeholder { padding: 32px 12px; }
+.meru-workflows .run-list-item-trailing { gap: 14px; }
+@media (min-width: 768px) {
+  .meru-workflows .run-list-item-trailing { width: 330px; flex-basis: 330px; }
+  .meru-workflows .ui.label.run-list-ref { max-width: 140px; }
+}
+.meru-workflows .flex-container-nav .ui.vertical.menu > a.item::before { display: none; }
+.meru-workflows .flex-container-nav .ui.vertical.menu > a.item:hover { background: var(--meru-subtle); }
+.meru-workflows .flex-container-nav > .secondary.menu { flex-shrink: 0; }
+.meru-workflows .ui.label.run-list-ref {
+  background: var(--meru-subtle);
+  color: var(--color-primary);
+  border: 1px solid var(--meru-rule);
+  font: 12px/1.5 var(--fonts-monospace);
+}
+
+/* 窄屏侧栏使用遮罩，顶部账户菜单沿用 Gitea 的展开行为。 */
+@media (max-width: 980px) {
+  :root { --page-margin-x: 16px; }
+  body:has(.meru-side) .page-content, body:has(.meru-side) .page-footer { margin: 0; border-radius: 0; }
+  body nav#meru-nav { inset: 0 auto 0 0; z-index: 104; width: min(280px, 85vw); }
+  body:not(.meru-open) #meru-nav { display: none; }
+  body.meru-open { overflow: hidden; }
+  body.meru-open .meru-shade {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 103;
+    background: var(--meru-shade);
+    border: 0;
+  }
+}
+@media (max-width: 767.98px) {
+  :root { --page-margin-x: 12px; }
+  #navbar { gap: 4px; padding-inline: 8px; max-height: 100dvh; overflow: auto; }
+  #navbar:not(.navbar-menu-open) .meru-search { display: none; }
+  #navbar .meru-search { width: 100%; flex-shrink: 0; }
+  .meru-heading h1, .meru-title, .repository.view.issue .issue-title-header h1 { font-size: 21px; }
+  .meru-heading { margin: 16px 0 6px; }
+  .meru-path { min-height: 39px; }
+  .explore.repositories .item-leading .meru-avatar { width: 32px; height: 32px; font-size: 16px; }
+  .explore.repositories .flex-divided-list > .item { gap: 9px; }
+  #repo-files-table .repo-file-cell, #repo-files-table .repo-file-line { padding: 9px 6px; }
+  .meru-workflows .flex-container .flex-container-nav { flex-wrap: wrap; }
+  .meru-workflows .flex-container-nav .ui.menu > a.item { padding: 10px 6px; }
+  .actions .run-list > .item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 8px;
+    padding: 12px 10px;
+  }
+  .actions .run-list-item-trailing {
+    flex-direction: row;
+    justify-content: start;
+    align-items: center;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: none;
+    grid-column: 1 / -1;
+  }
+  .actions .run-list-item-right { flex-direction: row; gap: 8px; max-width: none; font-size: 12px; }
+  .actions .run-list .item-body { font-size: 12px; }
+  .meru-workflows .flex-container-nav > .ui.vertical.menu { flex: 0 1 auto; }
+  .meru-workflows .flex-container-nav > .ui.secondary.menu { flex: none; }
+  #repo-action-view .action-info-summary-title-text { font-size: 19px; }
+  .meru-status { padding: 4px 6px; font-size: 12px; }
+}
+
+/* 通用页面和表单 */
+body:has(.page-content), body.meru-api { background: var(--meru-shell); }
+body:has(.page-content) .full.height { --page-space-bottom: 0px; }
+body:not(:has(.meru-side)) .page-content {
+  min-height: calc(100dvh - var(--meru-bar) - 48px);
+  padding-block: 1px 32px;
+  margin-inline: 10px;
+  border-radius: 12px;
+  border: 1px solid var(--meru-rule);
+  background: var(--meru-panel);
+  --color-body: var(--meru-panel);
+}
+.page-content { min-width: 0; }
+.page-content :is(h1, h2, h3, h4):not(.markup *) { overflow-wrap: anywhere; }
+.page-content .ui.attached.segment, .ui.attached.table, .ui.card, .ui.menu { box-shadow: none; }
+.page-content .ui.top.attached.header:not(.diff-file-header) {
+  font-weight: var(--font-weight-semibold);
+  font-size: 16px;
+  line-height: 1.45;
+  padding: 14px 17px;
+  border-radius: var(--meru-radius) var(--meru-radius) 0 0;
+  background: var(--meru-subtle);
+}
+.ui.table:not(.chroma) > thead > tr > th {
+  background: var(--meru-subtle);
+  font-size: 13px;
+  color: var(--meru-muted);
+  font-weight: var(--font-weight-semibold);
+  padding-block: 12px;
+}
+.ui.table:not(.chroma) > tbody > tr > td { padding-block: 12px; }
+.ui.table:not(.chroma) > tbody > tr:hover { background-color: var(--color-hover); }
+.ui.segment:not(.attached), .ui.table:not(.attached, .chroma), .ui.card { border-radius: var(--meru-radius); }
+.ui.attached.segment:last-child, .ui.bottom.attached.table { border-radius: 0 0 var(--meru-radius) var(--meru-radius); }
+.ui.form .field > label { font-weight: var(--font-weight-semibold); }
+.ui.form .field > :is(.help, small, p.help) { line-height: 1.6; color: var(--meru-muted); }
+.ui.form .field:not(.inline) > label { margin-bottom: 7px; }
+.ui.form :is(input:not([type]), input[type="search"], input[type="text"], input[type="email"], input[type="password"], textarea):focus,
+.ui.input input:focus, .meru-file-search:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-primary) 18%, transparent);
+}
+.ui.dropdown > .menu, .ui.popup, .ui.modal { border-radius: var(--meru-radius); }
+.ui.dropdown > .menu { padding-block: 4px; }
+.ui.dropdown > .menu > a.active.item { background: var(--meru-selected); }
+.ui.modal > .header { background: var(--meru-subtle); font-size: 18px; }
+.ui.modal .actions { background: var(--meru-subtle); }
+.ui.menu.small-menu-items, .ui.pagination.menu { border-radius: 7px; }
+.ui.menu.small-menu-items .active.item, .ui.pagination.menu .active.item {
+  color: var(--meru-brand);
+  background: var(--meru-accent-bg);
+  font-weight: var(--font-weight-semibold);
+}
+.ui.pointing.menu .active.item { border-color: var(--meru-brand); }
+.page-footer { color: var(--meru-muted); }
+.page-content .empty-placeholder { color: var(--meru-muted); }
+.page-content .empty-placeholder > .svg { color: var(--meru-brand); opacity: .75; }
+
+/* 账户、组织和管理区 */
+.meru-side .flex-container-nav { width: 100%; min-width: 0; margin: 0 0 16px; }
+.meru-side .ui.vertical.menu {
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+.meru-side .ui.vertical.menu .item::before { display: none; }
+.meru-side .ui.vertical.menu .header.item {
+  padding: 11px 12px;
+  margin-bottom: 6px;
+  background: transparent;
+  font-weight: var(--font-weight-semibold);
+  font-size: 16px;
+}
+.meru-side .ui.vertical.menu a.item, .meru-side .ui.vertical.menu details.item > summary {
+  display: flex;
+  align-items: center;
+  color: var(--color-text);
+  border: 0;
+  padding: 9px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  background: transparent;
+  line-height: 1.45;
+}
+.meru-side .ui.vertical.menu details.item { padding: 0; background: transparent; }
+.meru-side .ui.vertical.menu details.item > summary { font-weight: var(--font-weight-semibold); cursor: pointer; }
+.meru-side .ui.vertical.menu details.item > .menu { padding-left: 12px; margin: 0; }
+.meru-side .ui.vertical.menu a.item:hover, .meru-side .ui.vertical.menu summary:hover { background: var(--meru-highlight); }
+.meru-side .ui.vertical.menu a.item.active { color: var(--meru-brand); background: var(--meru-selected); font-weight: var(--font-weight-semibold); }
+.meru-side :is(a, summary):focus-visible { outline: 2px solid var(--color-primary); }
+.meru-path + .flex-container { margin-top: 22px; }
+:is(.user.settings, .organization.settings, .repository.settings) .flex-container-main > :is(.ui.segment, .user-setting-content > .ui.segment) { padding: 22px; }
+.user-setting-content, .admin-setting-content, .org-setting-content, .repo-setting-content { min-width: 0; }
+.meru-section-title { margin: 0 0 18px; font-size: 22px; }
+.page-content.organization:has(.meru-side) > .ui.container.flex-container:first-child {
+  padding-block: 6px 20px;
+  border-bottom: 1px solid var(--meru-rule);
+  margin-bottom: 20px;
+}
+.page-content.organization > .ui.container.flex-container:first-child img.avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 15px;
+}
+.page-content.user.profile .ui.card { border: 1px solid var(--meru-rule); }
+.page-content.profile .flex-divided-list > .item { padding-block: 16px; }
+.page-content.notification > .ui.container { padding-top: 6px; }
+.page-content .ui.cards .ui.card { border-color: var(--meru-rule); box-shadow: var(--meru-depth); }
+.page-content.new.migrate .migrate-entry { background: var(--meru-subtle); }
+.page-content.new.migrate .migrate-entry:hover { background: var(--meru-accent-bg); border-color: var(--meru-brand); }
+.page-content.new-repo .medium-width, .page-content.new.org .medium-width { margin-top: 28px; }
+.page-content.new-repo .medium-width > .ui.attached.segment, .page-content.new.org .medium-width > .ui.attached.segment { padding: 24px; }
+body:not(:has(.meru-side)) .page-content:is(.user:not(.profile, .settings), .oauth2-authorize-application-box, .install, .home, :has(.status-page-error)) {
+  background: radial-gradient(ellipse 70% 55% at 50% 0, var(--meru-accent-bg), transparent), var(--meru-shell);
+  border: none;
+}
+.meru-auth-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-block: 4vh 12px;
+  font-size: 28px;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -.9px;
+}
+.page-content.user:is(.signin, .signup, .forgot, .activate, .reset) .ui.page.grid > .column {
+  width: min(100%, 450px);
+  margin-inline: auto;
+}
+.page-content.user:is(.signin, .signup, .forgot, .activate, .reset) .ui.top.attached.header {
+  background: var(--meru-panel);
+  padding: 22px 22px 16px;
+  border-bottom: 0;
+  font-size: 20px;
+}
+.page-content.user:is(.signin, .signup, .forgot, .activate, .reset) .ui.attached.segment {
+  padding: 18px 24px;
+  border-radius: 0 0 10px 10px;
+  box-shadow: var(--meru-depth);
+}
+.signin .ui.form .field input:is([type="text"], [type="password"]) { min-height: 38px; }
+.signin .ui.form button.primary { min-height: 38px; }
+.page-content .status-page-error { margin: 16vh auto 0; padding: 20px; }
+.page-content .status-page-error-title { color: var(--meru-brand); font-size: clamp(30px, 5vw, 64px); }
+.meru-api .swagger-page-links { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; padding: 14px 24px; background: var(--meru-shell); }
+.meru-api .meru-api-home { display: inline-flex; align-items: center; gap: 7px; font-size: 18px; font-weight: var(--font-weight-semibold); color: var(--color-text); }
+
+/* 代码目录 */
+.repository.file.list:has(.repo-grid-filelist-sidebar) .repo-header { padding-block: 19px; }
+.repository.file.list:has(.repo-grid-filelist-sidebar) .repo-header .meru-avatar { width: 42px; height: 42px; border-radius: 10px; font-size: 22px; }
+.repository.file.list:has(.repo-grid-filelist-sidebar) .meru-sep + a { font-size: 22px; }
+.repository.file.list .repository-summary.ui.segments {
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+.repository.file.list .repository-summary .repository-menu {
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  border: 0;
+  gap: 8px;
+  background: transparent;
+  padding: 0;
+}
+.repository-summary .repository-menu a.item {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  padding: 7px 9px;
+  border-radius: 6px;
+}
+.repository-summary .repository-menu a.item:hover { background: var(--meru-highlight); }
+.repository-summary .repository-menu a.item .svg { color: var(--meru-muted); }
+.repository.file .repo-button-row { margin: 12px 0; }
+#repo-files-table .repo-file-last-commit { background: var(--meru-accent-bg); padding-block: 16px; }
+#repo-files-table .repo-file-item[hidden] { display: none; }
+#repo-files-table .repo-file-cell.message, #repo-files-table .repo-file-cell.age { color: var(--meru-muted); font-size: 13px; }
+#repo-files-table .repo-file-cell.name .svg { flex-shrink: 0; }
+.meru-file-tools {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  min-width: 0;
+  padding-block: 6px;
+  border-top: 1px solid var(--meru-rule);
+  background: var(--meru-subtle);
+  color: var(--meru-muted);
+  align-items: center;
+  font-size: 12px;
+  font-weight: var(--font-weight-medium);
+}
+.meru-file-tools > span { padding-inline: 13px; }
+.meru-file-tools > span:last-child { text-align: right; }
+.meru-file-search {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 6px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  margin-inline: 6px;
+  padding: 5px 6px;
+}
+.meru-file-search:focus-within, .meru-file-search:hover { background: var(--meru-panel); }
+.meru-file-search input { width: 100%; min-width: 0; border: 0; padding: 0; outline: none; color: var(--color-text); background: transparent; }
+.meru-file-search input::placeholder { color: var(--meru-muted); }
+.meru-no-files { grid-column: 1 / -1; text-align: center; color: var(--meru-muted); padding: 24px; }
+.repo-home-sidebar-top > .flex-relaxed-list, .repo-home-sidebar-bottom { font-size: 14px; line-height: 1.6; }
+.repo-home-sidebar-top .repo-description { color: var(--color-text-light); }
+.repo-home-sidebar-top .repo-home-sidebar-header, .repo-home-sidebar-bottom .repo-home-sidebar-header { font-size: 15px; }
+.repo-home-sidebar-top .repo-topic { padding: 4px 9px; font-size: 12px; }
+.repository .repo-view-file-tree-container { top: var(--meru-bar-gap); max-height: calc(100dvh - var(--meru-bar-gap)); }
+.repository .file-header { background: var(--meru-subtle); }
+.repository .file-content .markup { line-height: 1.7; }
+
+/* 评审视图 */
+.repository .issue-title-header { padding-top: 5px; margin-bottom: 12px; }
+.pull-desc code { padding: 3px 6px; background: var(--meru-accent-bg); border-radius: 5px; }
+.commit-status-list .commit-status-item {
+  min-height: 40px;
+  height: auto;
+  flex-wrap: nowrap;
+}
+.meru-check-result {
+  padding-block: 8px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.meru-check-result span { display: inline-block; }
+.commit-status-item > :last-child { flex-shrink: 0; }
+.meru-review-box {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: var(--meru-accent-bg);
+  border: 1px solid var(--meru-rule);
+  padding: 12px 16px;
+  border-radius: var(--meru-radius);
+  margin-bottom: 12px;
+}
+.meru-review-box > .svg { color: var(--meru-brand); }
+.meru-review-box > div { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.meru-review-box > div span { font-size: 13px; color: var(--meru-muted); }
+.meru-review-box .ui.button { margin-left: auto; flex-shrink: 0; }
+.repository.view.issue .comment-list .comment-header { background: var(--meru-subtle); border-radius: 8px 8px 0 0; }
+.repository.view.issue .comment-list .comment .markup h2 { font-size: 18px; }
+.repository .issue-content-right.ui.segment { padding: 14px 16px; }
+.repository.view.issue .issue-content-right .divider { margin-block: 14px; }
+.repository .diff-detail-box {
+  top: var(--meru-bar);
+  gap: 8px;
+  height: auto;
+  min-height: 48px;
+  padding-block: 6px;
+  border-bottom: 1px solid var(--meru-rule);
+}
+.repository .diff-detail-box .diff-detail-actions { flex-wrap: wrap; }
+.meru-file-nav, .meru-views {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 7px;
+  border: 1px solid var(--meru-rule);
+  color: var(--color-text);
+  flex-shrink: 0;
+  background: var(--meru-subtle);
+}
+.meru-file-nav output { font-size: 12px; font-variant-numeric: tabular-nums; }
+.meru-file-nav .btn, .meru-views button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 9px;
+  gap: 5px;
+  border-radius: 6px;
+  border: 0;
+  background: transparent;
+  font-size: 13px;
+  color: inherit;
+  cursor: pointer;
+}
+.meru-file-nav button:disabled { opacity: .42; cursor: default; }
+.meru-file-nav button:enabled:hover, .meru-views button:hover { background: var(--meru-highlight); }
+.repository .diff-file-box { scroll-margin-top: var(--meru-diff-height, 48px); }
+.repository .diff-file-box:focus-visible { outline: 2px solid var(--meru-brand); outline-offset: 1px; }
+.repository .ui.attached.header.diff-file-header.sticky-2nd-row {
+  top: calc(var(--meru-bar) + var(--meru-diff-height, 48px));
+  background: var(--meru-subtle);
+}
+.repository #diff-file-tree {
+  top: calc(var(--meru-bar-gap) + var(--meru-diff-height, 48px));
+  max-height: calc(100dvh - var(--meru-bar-gap) - var(--meru-diff-height, 48px));
+  flex-basis: clamp(180px, 19vw, 286px);
+  padding-right: 8px;
+}
+#diff-container { margin-top: 12px; }
+#viewed-files-summary { accent-color: var(--meru-brand); }
+.diff-file-header:has(.viewed-file-checked-form) { color: var(--meru-positive); }
+.repository .diff-file-name { font-family: var(--fonts-monospace); font-size: 13px; }
+.repository .file-code.code-diff .lines-num { font-variant-numeric: tabular-nums; }
+
+/* 工作流分组保持原生的依赖层级 */
+#repo-action-view .action-view-header { padding: 4px 0 16px; border-bottom: 1px solid var(--meru-rule); }
+#repo-action-view .action-view-right-panel { border-radius: 10px; }
+#repo-action-view .action-run-summary-block {
+  padding: 20px;
+  gap: 14px;
+  background: var(--meru-subtle);
+  border-radius: 10px 10px 0 0;
+}
+#repo-action-view .action-run-summary-label { color: var(--meru-muted); font-size: 12px; }
+#repo-action-view .action-run-summary-stat-value { font-size: 17px; font-weight: var(--font-weight-semibold); }
+#repo-action-view .graph-header {
+  padding: 16px 18px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+#repo-action-view .graph-workflow-name { font-family: var(--fonts-monospace); font-size: 15px; }
+#repo-action-view .graph-stats { white-space: normal; color: var(--meru-muted); font-size: 13px; }
+.meru-views button[aria-pressed="true"] { background: var(--meru-selected); color: var(--meru-brand); font-weight: var(--font-weight-semibold); }
+.meru-stages, #repo-action-view .graph-container {
+  background-color: var(--meru-subtle);
+  background-image: radial-gradient(var(--meru-rule) .8px, transparent 1px);
+  background-size: 14px 14px;
+  border-top: 1px solid var(--meru-rule);
+  border-radius: 0 0 9px 9px;
+}
+.meru-stages {
+  display: flex;
+  gap: 30px;
+  padding: 24px 22px 32px;
+  overflow-x: auto;
+  max-width: 100%;
+}
+.meru-stage { flex: 1 0 166px; min-width: 0; max-width: 320px; position: relative; }
+.meru-stage h4 {
+  font-size: 14px;
+  font-weight: var(--font-weight-semibold);
+  margin: 0 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.meru-stage h4 span {
+  background: var(--meru-highlight);
+  color: var(--meru-muted);
+  font-size: 12px;
+  line-height: 20px;
+  padding-inline: 7px;
+  border-radius: 14px;
+}
+.meru-stage + .meru-stage::before {
+  content: "";
+  position: absolute;
+  left: -30px;
+  top: 66px;
+  width: 30px;
+  border-top: 2px solid var(--meru-border-strong);
+}
+.meru-stage + .meru-stage::after {
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: 63px;
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  border: solid var(--meru-border-strong);
+  border-width: 2px 2px 0 0;
+}
+.meru-stage a {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 7px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  color: var(--color-text);
+  background: var(--meru-panel);
+  border: 1px solid var(--meru-rule);
+  box-shadow: var(--meru-depth);
+  text-decoration: none;
+}
+.meru-stage a + a { margin-top: 10px; }
+.meru-stage a[data-status="success"] { border-color: color-mix(in srgb, var(--meru-positive) 36%, var(--meru-panel)); }
+.meru-stage a[data-status="failure"] { border-color: var(--color-red); }
+.meru-stage a[data-status="running"] { border-color: var(--color-primary); }
+.meru-stage a[href]:hover { border-color: var(--meru-brand); background: var(--meru-accent-bg); }
+.meru-job-name { font-weight: var(--font-weight-semibold); overflow-wrap: anywhere; }
+.meru-job-meta { font-size: 12px; color: var(--meru-muted); grid-column: 2; }
+.meru-stage a[data-status="success"] .meru-job-meta { color: var(--meru-positive); }
+#repo-action-view .graph-container { min-height: 226px; }
+#repo-action-view .graph-svg .node-edge { stroke: var(--meru-border-strong); }
+#repo-action-view .graph-svg .highlighted-edge { stroke: var(--meru-brand); }
+#repo-action-view .job-node-group .job-rect { fill: var(--meru-panel); stroke: var(--meru-border-strong); }
+#repo-action-view .job-node-group:hover .job-rect { stroke: var(--meru-brand); fill: var(--meru-accent-bg); }
+#repo-action-view .job-info-header { background: var(--meru-subtle); top: var(--meru-bar); }
+#repo-action-view .job-step-summary { border-radius: 6px; }
+#repo-action-view .job-step-logs { line-height: 1.6; }
+@media (max-width: 1200px) {
+  .repository .diff-detail-box { flex-wrap: wrap; }
+  .repository .diff-detail-actions { min-width: 0; }
+}
+@media (max-width: 980px) {
+  body:not(:has(.meru-side)) .page-content { margin-inline: 0; border-radius: 0; }
+}
+@media (max-width: 767.98px) {
+  .meru-file-tools { display: flex; justify-content: space-between; }
+  .meru-file-tools > span:first-of-type { display: none; }
+  .meru-file-search { max-width: 55%; }
+  .repository.file.list .repository-summary .repository-menu { gap: 2px; }
+  .repository-summary .repository-menu a.item { padding-inline: 5px; }
+  .page-content .ui.top.attached.header:not(.diff-file-header) { padding: 12px; font-size: 15px; }
+  .meru-review-box { gap: 8px; padding: 12px; }
+  .meru-review-box > div { gap: 2px; flex-direction: column; }
+  .meru-review-box > .svg { display: none; }
+  .flex-text-block:has(> .merge-cancel) { flex-wrap: wrap; }
+  .flex-text-block:has(> .merge-cancel) > .ui.checkbox {
+    flex: 1 0 100%;
+    overflow-wrap: anywhere;
+  }
+  .repository .diff-detail-box { margin-inline: 0; padding-inline: 0; }
+  .repository .diff-detail-actions { max-width: 100%; }
+  #repo-action-view .action-run-summary-block, #repo-action-view .graph-header { padding: 12px; }
+  .meru-stages { flex-direction: column; gap: 16px; padding: 14px; }
+  .meru-stage { flex: auto; max-width: none; }
+  .meru-stage h4 { margin-bottom: 6px; }
+  .meru-stage + .meru-stage::before, .meru-stage + .meru-stage::after { display: none; }
+  .meru-stage a { grid-template-columns: 18px 1fr auto; }
+  .meru-job-meta { grid-column: 3; }
+  .meru-auth-mark { margin-top: 6px; }
+}
+.meru-history:not([hidden]) {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  background: var(--meru-subtle);
+  border: 1px solid var(--meru-rule);
+  border-radius: 9px;
+  padding: 14px 16px;
+  font-size: 13px;
+  font-weight: var(--font-weight-medium);
+}
+.meru-run-history { display: flex; align-items: center; flex: 1; max-width: 100%; overflow-x: auto; }
+.meru-run-history a { display: flex; align-items: center; padding: 4px 0; }
+.meru-run-history a:not(:last-child)::after { content: ""; width: 15px; height: 2px; background: var(--meru-rule); }
+.meru-run-history a:hover .svg { outline: 2px solid var(--meru-brand); outline-offset: 1px; border-radius: 50%; }
+.meru-total { color: var(--meru-muted); white-space: nowrap; }
+.page-content.new.migrate .migrate-entries .ui.card.migrate-entry { border: 1px solid var(--meru-rule); border-radius: 10px; padding-block: 22px; }
+.page-content.new.migrate .migrate-entry .svg { width: 72px; height: 72px; }
+.page-content.new.migrate .migrate-entries { margin-block: 14px; }
+@media (max-width: 767.98px) {
+  .meru-history:not([hidden]) { gap: 7px; padding: 9px; }
+  .meru-run-history { flex: 0 0 100%; order: 3; }
+  .meru-total { margin-left: auto; }
+  .repository.view.issue .pull.tabular.menu a.item { padding-inline: 7px; font-size: 13px; }
+  .repository.view.issue .pull.tabular.menu a.item .ui.label { margin-left: 3px; }
+}
+.meru-side .ui.vertical.menu .menu a.item.active {
+  background: var(--meru-selected);
+  color: var(--meru-brand);
+}
+.repository .diff-file-box:focus .diff-file-header { box-shadow: inset 3px 0 var(--meru-brand); }
+.page-content.new.migrate .migrate-entries .ui.card.migrate-entry:hover { background: var(--meru-accent-bg); border-color: var(--meru-brand); }
+.meru-side .item .ui.label { flex-shrink: 0; }
+.review-box-panel > .ui.segment {
+  max-height: calc(var(--tippy-max-height, 100dvh) - 4px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--meru-panel);
+  padding: 18px;
+}
+.review-box-panel form > .field.flex-text-block:first-of-type {
+  font-size: 17px;
+  font-weight: var(--font-weight-semibold);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--meru-rule);
+}
+.meru-review-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  padding: 12px 0;
+  border-top: 1px solid var(--meru-rule);
+  background: var(--meru-panel);
+}
+.review-box-panel > .ui.segment:has(.meru-review-actions) { padding-bottom: 0; }
+.review-box-panel .ui.button.btn-submit { padding-inline: 14px; min-height: 32px; }
+.review-box-panel .ui.button.btn-submit[value="approve"]:enabled { background: light-dark(#136b4a, #186c50); border-color: transparent; }
+.review-box-panel .ui.button.btn-submit[value="approve"]:enabled:hover { background: light-dark(#115838, #1f8563); }
+.review-box-panel .ui.button.btn-submit[value="reject"]:enabled { background: var(--meru-panel); border-color: var(--color-red); color: var(--color-red); }
+.review-box-panel .ui.button.btn-submit[value="reject"]:enabled:hover { background: var(--color-red); color: var(--color-white); }
+.meru-side .flex-container-nav details[open] > summary { color: var(--meru-brand); }
+body:has(.meru-side) .site-banner-container { margin-left: var(--meru-rail); }
+@media (max-width: 980px) {
+  body:has(.meru-side) .site-banner-container { margin-left: 0; }
+}
+@media (max-width: 767.98px) {
+  .review-box-panel > .ui.segment { padding: 12px; }
+  .review-box-panel .ui.button.btn-submit { padding-inline: 8px; }
+  #repo-action-view .action-view-body:has(.action-run-summary-view) .action-view-left { order: 1; }
+}
+
+meru-preview:not(:empty) {
+  display: block;
+  background: var(--color-box-body);
+}
+
+.meru-preview-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--color-secondary);
+  color: var(--color-text-light);
+  font-size: 13px;
+}
+
+.meru-preview-bar button.ui {
+  margin: 0 0 0 auto;
+}
+
+meru-preview iframe {
+  display: block;
+  border: 0;
+  width: 100%;
+  height: clamp(520px, 70dvh, 880px);
+}
+
+meru-preview[open] .meru-preview-bar,
+meru-preview[open] + .file-view {
+  display: none;
+}

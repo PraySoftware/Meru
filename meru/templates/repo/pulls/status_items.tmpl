@@ -1,0 +1,47 @@
+{{/* Template Attributes:
+* CommitStatuses: all commit status elements
+* StatusCheckData: optional, additional status check data, see backend pullCommitStatusCheckData struct
+*/}}
+{{$statusCheckData := $.StatusCheckData}}
+{{$commitActionsStatuses := ctx.ActionsUtils.CommitStatusesToActionsStatuses $.CommitStatuses}}
+{{range $cs := $.CommitStatuses}}
+	<div class="item commit-status-item">
+		<div class="flex-text-block tw-flex-1">
+			{{$actionStatus := $commitActionsStatuses.IconStatus $cs}}
+			{{if $actionStatus}}
+				{{template "repo/icons/action_status" (dict "Status" $actionStatus "Size" 18 "ClassName" "commit-status icon")}}
+			{{else}}
+				{{template "repo/icons/commit_status" $cs}}
+			{{end}}
+			<div class="meru-check-result">
+				{{$cs.Context}}
+				<span class="tw-text-text-light-2">
+					{{if and $actionStatus (eq ctx.Locale.Lang "zh-CN")}}
+						{{if eq $actionStatus "pending"}}等待前置任务{{else}}{{ctx.Locale.Tr (printf "actions.status.%s" $actionStatus)}}{{end}}
+						{{$prefix := index (dict "success" "Successful in " "failure" "Failing after " "cancelled" "Canceled after ") $actionStatus}}
+						{{if and $prefix (StringUtils.HasPrefix $cs.Description $prefix)}} · {{StringUtils.TrimPrefix $cs.Description $prefix}}{{end}}
+					{{else}}
+						{{$cs.Description}}
+					{{end}}
+				</span>
+			</div>
+		</div>
+		<div class="flex-text-block">
+			{{if and $statusCheckData $statusCheckData.IsContextRequired}}
+				{{if (call $statusCheckData.IsContextRequired $cs.Context)}}
+					<div class="ui label">{{ctx.Locale.Tr "repo.pulls.status_checks_requested"}}</div>
+				{{end}}
+			{{end}}
+			{{if $cs.TargetURL}}<a href="{{$cs.TargetURL}}">{{ctx.Locale.Tr "repo.pulls.status_checks_details"}}</a>{{end}}
+		</div>
+	</div>
+{{end}}
+{{range $missingCheck := $statusCheckData.MissingRequiredChecks}}
+	<div class="item commit-status-item">
+		<div class="flex-text-block tw-flex-1">
+			{{svg "octicon-dot-fill" 16 "commit-status icon tw-text-yellow"}}
+			<div class="meru-check-result">{{$missingCheck}}</div>
+		</div>
+		<div class="ui label">{{ctx.Locale.Tr "repo.pulls.status_checks_requested"}}</div>
+	</div>
+{{end}}

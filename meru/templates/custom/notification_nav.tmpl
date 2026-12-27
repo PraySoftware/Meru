@@ -1,0 +1,11 @@
+<nav id="meru-nav" class="meru-side" aria-label="{{ctx.Locale.Tr "notifications"}}">
+	<div class="meru-nav-content">
+		<div class="meru-current">{{svg "octicon-bell" 18}} {{ctx.Locale.Tr "notifications"}}</div>
+		<div class="meru-links">
+			<a class="item{{if not .Status}} active{{end}}" href="{{AppSubUrl}}/notifications">{{svg "octicon-inbox"}} {{ctx.Locale.Tr "notifications"}}</a>
+			<a class="item{{if and .Status (eq .Status 1)}} active{{end}}" href="{{AppSubUrl}}/notifications/subscriptions">{{svg "octicon-bookmark"}} {{ctx.Locale.Tr "notification.subscriptions"}}</a>
+			<a class="item{{if and .Status (eq .Status 2)}} active{{end}}" href="{{AppSubUrl}}/notifications/watching">{{svg "octicon-eye"}} {{ctx.Locale.Tr "notification.watching"}}</a>
+		</div>
+	</div>
+	{{template "custom/sidebar_end" (dict)}}
+</nav>

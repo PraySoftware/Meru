@@ -1,0 +1,36 @@
+<nav class="meru-side" id="meru-nav" aria-label="{{ctx.Locale.Tr "explore_title"}}">
+	<div class="meru-nav-content">
+		<div class="meru-current">{{svg "octicon-globe" 18}} {{ctx.Locale.Tr "explore_title"}}</div>
+		<div class="meru-links">
+			<a class="{{if .PageIsExploreRepositories}}active {{end}}item" href="{{AppSubUrl}}/explore/repos">
+				{{svg "octicon-repo"}} {{ctx.Locale.Tr "explore.repos"}}
+			</a>
+			{{if not .UsersPageIsDisabled}}
+				<a class="{{if .PageIsExploreUsers}}active {{end}}item" href="{{AppSubUrl}}/explore/users">
+					{{svg "octicon-person"}} {{ctx.Locale.Tr "explore.users"}}
+				</a>
+			{{end}}
+			{{if not .OrganizationsPageIsDisabled}}
+			<a class="{{if .PageIsExploreOrganizations}}active {{end}}item" href="{{AppSubUrl}}/explore/organizations">
+				{{svg "octicon-organization"}} {{ctx.Locale.Tr "explore.organizations"}}
+			</a>
+			{{end}}
+			{{if and (not ctx.Consts.RepoUnitTypeCode.UnitGlobalDisabled) .IsRepoIndexerEnabled (not .CodePageIsDisabled)}}
+			<a class="{{if .PageIsExploreCode}}active {{end}}item" href="{{AppSubUrl}}/explore/code">
+				{{svg "octicon-code"}} {{ctx.Locale.Tr "explore.code"}}
+			</a>
+			{{end}}
+		</div>
+
+		{{if and .PageIsExploreRepositories .Repos}}
+		<div class="meru-links">
+			<div class="meru-caption">{{if eq ctx.Locale.Lang "zh-CN"}}快速访问{{else}}Quick access{{end}}</div>
+			{{range $i, $repo := .Repos}}{{if lt $i 5}}
+			<a href="{{$repo.Link}}" class="item" title="{{$repo.FullName}}">{{template "repo/icon" $repo}}<span>{{$repo.Name}}</span></a>
+			{{end}}{{end}}
+		</div>
+		{{end}}
+	</div>
+	{{template "custom/sidebar_end" (dict)}}
+</nav>
+<div class="meru-path">{{ctx.Locale.Tr "explore_title"}} {{svg "octicon-chevron-right" 12}} <strong>{{if .PageIsExploreRepositories}}{{ctx.Locale.Tr "explore.repos"}}{{else if .PageIsExploreUsers}}{{ctx.Locale.Tr "explore.users"}}{{else if .PageIsExploreOrganizations}}{{ctx.Locale.Tr "explore.organizations"}}{{else}}{{ctx.Locale.Tr "explore.code"}}{{end}}</strong></div>

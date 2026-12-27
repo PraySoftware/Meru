@@ -1,0 +1,16 @@
+{{template "base/head" .}}
+<div role="main" aria-label="{{.Title}}" class="page-content explore repositories">
+	{{template "explore/navbar" .}}
+	<div class="ui container">
+		<div class="meru-heading">
+			<h1>{{if eq ctx.Locale.Lang "zh-CN"}}探索仓库{{else}}Explore repositories{{end}}</h1>
+			{{if .IsSigned}}<a class="ui primary button" href="{{AppSubUrl}}/repo/create">{{svg "octicon-plus"}} {{ctx.Locale.Tr "new_repo"}}</a>{{end}}
+		</div>
+		<div class="meru-count">{{ctx.Locale.Tr "explore.repos"}} <span>{{.Page.Paginator.Total}}</span></div>
+		{{template "shared/repo/search" .}}
+		<div class="divider"></div>
+		{{template "shared/repo/list" .}}
+		{{template "base/paginate" .}}
+	</div>
+</div>
+{{template "base/footer" .}}

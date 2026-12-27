@@ -1,0 +1,25 @@
+{{$root := ctx.RootData}}
+{{$zh := eq ctx.Locale.Lang "zh-CN"}}
+<div class="meru-bottom">
+	{{if and $root.IsSigned (not $root.MustChangePassword)}}
+		<div class="meru-settings">
+			{{if .RepoAdmin}}
+				<a class="item" href="{{.RepoLink}}/settings" {{if $root.PageIsRepoSettings}}aria-current="location"{{end}}>
+					{{svg "octicon-gear"}} {{if $zh}}仓库设置{{else}}Repository settings{{end}}
+				</a>
+			{{end}}
+			<a class="item" href="{{AppSubUrl}}/user/settings" {{if $root.PageIsUserSettings}}aria-current="location"{{end}}>
+				{{svg "octicon-person"}} {{if $zh}}个人设置{{else}}Personal settings{{end}}
+			</a>
+			{{if $root.IsAdmin}}
+				<a class="item" href="{{AppSubUrl}}/-/admin" {{if $root.PageIsAdmin}}aria-current="location"{{end}}>
+					{{svg "octicon-shield-check"}} {{if $zh}}站点管理{{else}}Site administration{{end}}
+				</a>
+			{{end}}
+		</div>
+	{{end}}
+	<div class="meru-utilities">
+		<a class="item" href="https://docs.gitea.com/" target="_blank" rel="noopener">{{svg "octicon-question"}} {{ctx.Locale.Tr "help"}}</a>
+		<button class="item" type="button" data-meru-toggle>{{svg "octicon-sidebar-collapse"}} {{if $zh}}收起侧栏{{else}}Collapse sidebar{{end}}</button>
+	</div>
+</div>
