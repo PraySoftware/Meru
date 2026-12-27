@@ -51,9 +51,21 @@ function initRepoPullMergeBoxRefresh(el: Element) {
     async callback() {
       if (interacted) return;
       const pullLink = el.getAttribute('data-pull-link')!;
-      const resp = await GET(`${pullLink}/merge_box`);
-      if (!resp.ok) return;
-      const respText = (await resp.text()).trim();
+      const controller = new AbortController();
+      const cancel = () => controller.abort();
+      window.addEventListener('beforeunload', cancel);
+      let respText: string;
+      try {
+        const resp = await GET(`${pullLink}/merge_box`, {signal: controller.signal});
+        if (!resp.ok) return;
+        respText = (await resp.text()).trim();
+      } catch (err) {
+        if (controller.signal.aborted) return;
+        throw err;
+      } finally {
+        window.removeEventListener('beforeunload', cancel);
+      }
+      if (interacted) return;
       if (!respText) {
         el.remove(); // merge box might not exist if the PR has changed (e.g.: merged and the head branch has been deleted)
         return;

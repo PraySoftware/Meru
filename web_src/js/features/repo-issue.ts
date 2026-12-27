@@ -253,6 +253,7 @@ export function initRepoPullRequestReview() {
   if (elReviewBtn && elReviewPanel) {
     const tippy = createTippy(elReviewBtn, {
       content: elReviewPanel,
+      limitSizeToViewport: {vertical: true},
       theme: 'default',
       placement: 'bottom',
       trigger: 'click',

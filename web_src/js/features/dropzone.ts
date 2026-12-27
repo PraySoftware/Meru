@@ -82,6 +82,7 @@ export async function initDropzone(dropzoneEl: HTMLElement) {
   let fileUuidDict: FileUuidDict = {}; // to record: if a comment has been saved, then the uploaded files won't be deleted from server when clicking the Remove in the dropzone
   const opts: Dropzone.DropzoneOptions = {
     url: dropzoneEl.getAttribute('data-upload-url')!,
+    dictDefaultMessage: dropzoneEl.getAttribute('data-text-default-message')!,
     dictInvalidFileType: dropzoneEl.getAttribute('data-text-invalid-input-type')!,
     dictFileTooBig: dropzoneEl.getAttribute('data-text-file-too-big')!,
     timeout: 0,
@@ -91,9 +92,6 @@ export async function initDropzone(dropzoneEl: HTMLElement) {
     // template reference: preview-template.js in the dropzone source code
     previewTemplate: html`
       <div class="dz-preview dz-file-preview">
-        <div class="dz-default dz-message">
-          <button class="dz-button" type="button">${dropzoneEl.getAttribute('data-text-default-message')!}</button>
-        </div>
         <div class="dz-image"><a data-dz-custom-link><img data-dz-thumbnail/></a></div>
         <div class="dz-details">
           <div class="dz-size"><span data-dz-size></span></div>
