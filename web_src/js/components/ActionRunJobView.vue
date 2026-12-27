@@ -163,6 +163,10 @@ onMounted(async () => {
   // load job data and then auto-reload periodically
   // need to await first loadJob so this.currentJobStepsStates is initialized and can be used in hashChangeListener
   await loadJob();
+  if (!window.location.hash && document.querySelector('#meru-ui')) {
+    const failedStep = currentJob.value.steps.findIndex(step => step.status === 'failure');
+    if (failedStep !== -1) toggleStepLogs(failedStep);
+  }
 
   // auto-scroll to the bottom of the log group when it is opened
   // "toggle" event doesn't bubble, so we need to use 'click' event delegation to handle it

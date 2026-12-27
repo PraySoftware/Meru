@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import {computed, onMounted, onUnmounted, ref, shallowRef, watch} from 'vue';
+import {computed, nextTick, onMounted, onUnmounted, ref, shallowRef, watch} from 'vue';
 import SvgIcon from './SvgIcon.vue';
 import ActionStatusIcon from './ActionStatusIcon.vue';
 import {localUserSettings} from '../modules/user-settings.ts';
 import {isPlainClick} from '../utils/dom.ts';
 import {trN, trString} from '../modules/i18n.ts';
 import {debounce} from '../utils/func.ts';
-import type {ActionsJob} from '../modules/gitea-actions.ts';
+import type {ActionsJob, ActionsStatus} from '../modules/gitea-actions.ts';
 import type {ActionRunViewStore} from './ActionRunView.ts';
 import {
   boxBottom,
@@ -19,6 +19,7 @@ import {
 } from './WorkflowGraph.utils.ts';
 
 export type WorkflowGraphLocale = {
+  status: Record<ActionsStatus, string>,
   graphJobsCount1: string,
   graphJobsCountN: string,
   graphDependenciesCount1: string,
@@ -76,7 +77,15 @@ function toggleMatrixExpanded(nodeId: string) {
 const loadSavedState = () => {
   const allStates = localUserSettings.getJsonObject<Record<string, StoredState>>(settingKeyStates, {});
   const saved = allStates[stateKey()];
-  if (!saved) return;
+  if (!saved) {
+    if (meru) {
+      const container = graphContainer.value!;
+      const style = getComputedStyle(container);
+      const width = container.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      zoomTo(width / graphWidth.value);
+    }
+    return;
+  }
   scale.value = clampScale(saved.scale ?? scale.value);
   translateX.value = saved.translateX ?? translateX.value;
   translateY.value = saved.translateY ?? translateY.value;
@@ -100,6 +109,16 @@ const saveState = () => {
 
 const graphModel = computed(() => createWorkflowGraphModel(props.jobs, expandedMatrixNodeIds.value));
 const jobsWithLayout = computed(() => graphModel.value.nodes);
+const meru = Boolean(document.querySelector('#meru-ui'));
+const showStages = ref(meru);
+const zh = document.documentElement.lang === 'zh-CN';
+const stages = computed(() => {
+  const levels: ActionsJob[][] = [];
+  for (const node of jobsWithLayout.value) {
+    (levels[node.level] ??= []).push(...node.jobs);
+  }
+  return levels;
+});
 const edges = computed(() => graphModel.value.edges);
 const routedEdges = computed<RoutedEdge[]>(() => graphModel.value.routedEdges);
 
@@ -122,9 +141,20 @@ const successRateLabel = computed(() => {
   return `${((successCount / props.jobs.length) * 100).toFixed(0)}%`;
 });
 
+// Grouped graph nodes can collapse several distinct workflow dependencies into one edge.
+const dependencyCount = computed(() => {
+  if (!meru) return edges.value.length;
+  const dependencies = new Set<string>();
+  for (const job of props.jobs) {
+    if (!job.needs) continue;
+    for (const need of job.needs) dependencies.add(`${job.jobId}:${need}`);
+  }
+  return dependencies.size;
+});
+
 const graphStats = computed(() => [
   trN(props.jobs.length, props.locale.graphJobsCount1, props.locale.graphJobsCountN),
-  trN(edges.value.length, props.locale.graphDependenciesCount1, props.locale.graphDependenciesCountN),
+  trN(dependencyCount.value, props.locale.graphDependenciesCount1, props.locale.graphDependenciesCountN),
   trString(props.locale.graphSuccessRate, successRateLabel.value),
 ].join(' • '));
 
@@ -188,9 +218,18 @@ function handleWheel(event: WheelEvent) {
   zoomTo(scale.value * zoomFactor);
 }
 
-onMounted(() => {
+function initializeGraphView() {
   loadSavedState();
   watch([translateX, translateY, scale], debounce(saveState, 500));
+}
+
+onMounted(() => {
+  // Measure the visible canvas once, before persisting any user adjustments.
+  if (showStages.value) {
+    watch(showStages, () => nextTick(initializeGraphView), {once: true});
+  } else {
+    initializeGraphView();
+  }
   document.addEventListener('mousemove', handleMouseMoveOnDocument);
   document.addEventListener('mouseup', handleMouseUpOnDocument);
 });
@@ -253,7 +292,15 @@ function onNodeClick(job: GraphNode | ActionsJob, event: MouseEvent) {
         <div v-if="triggerEvent" class="graph-workflow-trigger">on: {{ triggerEvent }}</div>
       </div>
       <div class="graph-stats">{{ graphStats }}</div>
-      <div class="flex-text-block graph-controls">
+      <div v-if="meru" class="meru-views">
+        <button type="button" :aria-pressed="showStages" @click="showStages = true">
+          <SvgIcon name="octicon-columns" :size="14"/>{{ zh ? '阶段' : 'Stages' }}
+        </button>
+        <button type="button" :aria-pressed="!showStages" @click="showStages = false">
+          <SvgIcon name="octicon-git-branch" :size="14"/>{{ zh ? '依赖图' : 'Graph' }}
+        </button>
+      </div>
+      <div v-show="!showStages" class="flex-text-block graph-controls">
         <button
           type="button"
           @click="zoomIn"
@@ -272,7 +319,25 @@ function onNodeClick(job: GraphNode | ActionsJob, event: MouseEvent) {
       </div>
     </div>
 
+    <div v-if="showStages" class="meru-stages">
+      <section v-for="(stage, index) in stages" :key="index" class="meru-stage">
+        <h4>
+          {{ zh ? '阶段' : 'Stage' }} {{ index + 1 }}
+          <span>{{ stage.length }}</span>
+        </h4>
+        <a
+          v-for="job in stage" :key="job.id"
+          :href="isJobLinked(job) ? job.link : undefined"
+          :data-status="job.status" :title="job.name"
+        >
+          <ActionStatusIcon :locale-status="locale.status[job.status]" :status="job.status" icon-variant="circle-fill"/>
+          <span class="meru-job-name">{{ job.name }}</span>
+          <span class="meru-job-meta">{{ locale.status[job.status] }}<template v-if="job.duration"> · {{ job.duration }}</template></span>
+        </a>
+      </section>
+    </div>
     <div
+      v-show="!showStages"
       ref="graphContainer"
       class="graph-container"
       :class="{dragging: isDragging}"
